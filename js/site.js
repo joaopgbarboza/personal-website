@@ -42,6 +42,7 @@
   const EN = {
     open: 'Open menu', close: 'Close menu', before: 'See before', after: 'See after',
     'logo-before': '{name} logo, before the redesign.', 'logo-after': '{name} logo, after the redesign.',
+    to: 'to', 'to-now': 'to', now: 'now',
     time: 'It is {time} in São Paulo.', switch: 'PT, mudar para português',
   };
   const PT = { ...EN, ...window.PT };
@@ -100,11 +101,23 @@
   /* Career: indent and bar in years, counted back from this month */
   const today = new Date(), now = today.getFullYear() * 12 + today.getMonth() + 1;
   const month = s => { const [y, m] = s.split('-').map(Number); return y * 12 + m; };
-  for (const li of $('time').querySelectorAll('li[data-from]')) {
+  const roles = [...$('time').querySelectorAll('li[data-from]')];
+  for (const li of roles) {
     const end = li.dataset.to ? month(li.dataset.to) : now;
     li.style.setProperty('--a', ((now - end) / 12).toFixed(3));
     li.style.setProperty('--d', ((end - month(li.dataset.from) + 1) / 12).toFixed(3));
   }
+  /* the dates of each role in words, from its data-from and data-to */
+  const writeDates = () => {
+    const name = new Intl.DateTimeFormat(root.lang, { month: 'short', timeZone: 'UTC' });
+    const date = s => { const [y, m] = s.split('-'); return `${name.format(Date.UTC(y, m - 1))} ${y}`; };
+    for (const li of roles) {
+      const [start, to, end] = li.querySelector('.when').children;
+      start.textContent = date(li.dataset.from).replace(/^./, c => c.toUpperCase());
+      to.textContent = li.dataset.to ? words.to : words['to-now'];
+      end.textContent = li.dataset.to ? date(li.dataset.to) : words.now;
+    }
+  };
   /* each label opens its year: the line on its left is 31 December */
   for (let y = today.getFullYear(); y >= 2014; y--) {
     const s = document.createElement('span');
@@ -137,6 +150,7 @@
     lang.setAttribute('aria-label', words.switch);
     nameMenu();
     nameLogos();
+    writeDates();
     tick();
     root.classList.remove('wait');
   };

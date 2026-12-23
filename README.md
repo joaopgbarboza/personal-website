@@ -30,7 +30,9 @@ Each translated text in `index.html` has a name in `data-t`, such as `data-t="in
 
 ## Add a role to the career
 
-Copy an `<li>` in the Career section and set `data-from` and `data-to`, for example `data-from="2025-08" data-to="2026-03"`. A current role has no `data-to`. The page works out the bar and its position from these dates.
+Copy an `<li>` in the Career section and set `data-from` and `data-to`, for example `data-from="2025-08" data-to="2026-03"`. A current role has no `data-to`. The page writes the dates in both languages and draws the bar from them. Give any text that differs in Portuguese a name in `data-t`, and add that name to `js/pt.js`.
+
+On a wide screen, time runs to the right. On a screen narrower than 840 px, it runs down the page.
 
 ## Language
 
