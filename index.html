@@ -1,283 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<title>João Barboza</title>
-<meta name="description" content="João Barboza: branding and business. Selected work, lettering, career and contact.">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b0b0f">
-<script>
-{ /* read before the page is drawn. The language comes from #pt or #en in the address, then from the visitor's
-     own choice, then from the browser: the first of its languages that the site has. Otherwise, English. */
-  const root = document.documentElement, saved = key => { try { return localStorage.getItem(key); } catch { return null; } };
-  if (saved('mode') === 'light') root.dataset.mode = 'light';
-  const wanted = [/^#(pt|en)$/.exec(location.hash)?.[1], saved('lang'), ...(navigator.languages ?? [navigator.language])];
-  if (wanted.map(l => (l ?? '').slice(0, 2).toLowerCase()).find(l => l === 'pt' || l === 'en') === 'pt') {
-    root.dataset.lang = 'pt';
-    root.classList.add('wait');
-    setTimeout(() => root.classList.remove('wait'), 1500);
-  }
-}
-</script>
-<link rel="icon" type="image/png" href="img/favicon-48.png">
-<link rel="preload" href="fonts/ProstoOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/tokens.css">
-<link rel="stylesheet" href="css/cybearshield.css">
-<link rel="stylesheet" href="css/site.css">
-<link rel="stylesheet" href="css/light.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CyBearShield</title>
+    <meta name="og:title" content="CyBearShield"/>
+    <meta name="og:description" content="Cybersecurity and Design"/>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/x-icon" href="./logo-cybearshield.png">
+    <script defer src="menu-toggle.js"></script> 
 </head>
 <body>
-<a class="skip" href="#about" data-t="skip">Skip to content</a>
+    <nav>
 
-<header class="bar cs-nav--auto">
-  <div class="wrap">
-    <a class="mark" href="#top" aria-label="Cybearshield, back to top" data-label="n-top"><img class="in-dark" src="img/lockup-horizontal-white.svg" alt="" width="194" height="38"><img class="in-light" src="img/lockup-horizontal-ink.svg" alt="" width="194" height="38"></a>
-    <nav aria-label="Sections" data-label="n-sections">
-      <ul class="cs-nav-links">
-        <li><a class="cs-nav-link nav-link" href="#about" data-t="about">About</a></li>
-        <li><a class="cs-nav-link nav-link" href="#work" data-t="work">Work</a></li>
-        <li><a class="cs-nav-link nav-link" href="#lettering">Lettering</a></li>
-        <li><a class="cs-nav-link nav-link" href="#career" data-t="career">Career</a></li>
-        <li><a class="cs-nav-link nav-link" href="#contact" data-t="contact">Contact</a></li>
-      </ul>
-    </nav>
-    <button class="lang" id="lang" type="button" data-at="1" lang="pt-BR" aria-label="PT, mudar para português"><span aria-hidden="true">EN</span><span aria-hidden="true">PT</span></button>
-    <button class="mode" id="mode" type="button" role="switch" aria-checked="false" data-at="1" aria-label="Light mode" data-label="n-mode">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.700 9.700z"/></svg>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M18.700 5.300l-1.400 1.400M6.700 17.300l-1.400 1.400"/></svg>
-    </button>
-    <button class="cs-menu-button" type="button" id="menu-button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span class="cs-menu-bar"></span><span class="cs-menu-bar"></span><span class="cs-menu-bar"></span></button>
-  </div>
-  <div class="cs-menu-clip">
-    <ul class="cs-menu" id="menu">
-      <li><a class="cs-menu-link menu-link" href="#about" data-t="about">About</a></li>
-      <li><a class="cs-menu-link menu-link" href="#work" data-t="work">Work</a></li>
-      <li><a class="cs-menu-link menu-link" href="#lettering">Lettering</a></li>
-      <li><a class="cs-menu-link menu-link" href="#career" data-t="career">Career</a></li>
-      <li><a class="cs-menu-link menu-link" href="#contact" data-t="contact">Contact</a></li>
-    </ul>
-  </div>
-</header>
-
-<main>
-
-<section class="hero" id="top">
-  <div class="loop" aria-hidden="true">
-    <div class="loop-glass"></div>
-    <img class="loop-symbol cs-recede" src="img/symbol-sphere.svg" width="1000" height="1000" alt="">
-  </div>
-  <div class="wrap">
-    <h1 class="name"><span>João</span> <span>Barboza</span></h1>
-    <div class="lead">
-      <p class="tagline" data-t="tagline">&gt; Branding and Business</p>
-      <p class="say" data-t="intro">I lead marketing and branding at SPL Engenharia in São Paulo. I draw the identities, set the design systems and build the web tools that let other people use them.</p>
-      <div class="acts">
-        <a class="cs-button button-label" href="#work" data-t="see-work">See work</a>
-        <a class="cs-button button-label" href="#contact" data-t="contact-me">Contact me</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="about" id="about" aria-labelledby="about-title">
-  <div class="wrap">
-    <h2 class="title" id="about-title" data-t="about">About</h2>
-    <div class="me">
-      <img src="img/joao-barboza.jpg" width="800" height="800" loading="lazy" alt="João Barboza, with short brown hair and a beard, in a navy T-shirt in front of a grey backdrop." data-alt="p-portrait">
-      <div>
-        <p class="hello" data-t="hello">Hello,</p>
-        <p class="big" data-t="about-1">I’m João Pedro, a designer based in São Paulo. My foundation is typography, calligraphy and brand identity. On top of it I work with UX, front-end code and AI.</p>
-        <p data-t="about-2">I have over ten years of experience, in-house and freelance, in Brazil and in London, and I have led design teams at SPL Engenharia and Bora Lifestyle. At the moment I am also studying information security.</p>
-      </div>
-    </div>
-    <div class="facts">
-      <div>
-        <h3 data-t="education">Education</h3>
-        <dl>
-          <dt data-t="infosec">Information Security</dt><dd>UNINTER, 2026–2028</dd>
-          <dt data-t="mba">MBA, Business Management for Young Professionals</dt><dd>FACAMP, 2017–2018</dd>
-          <dt data-t="bachelor">Bachelor’s in Design</dt><dd>FACAMP, 2013–2016</dd>
-        </dl>
-      </div>
-      <div>
-        <h3 data-t="languages">Languages</h3>
-        <dl>
-          <dt data-t="pt-en">Portuguese and English</dt><dd data-t="native">Native or bilingual</dd>
-          <dt data-t="it-ko">Italian and Korean</dt><dd data-t="limited">Limited working</dd>
-          <dt data-t="ja">Japanese</dt><dd data-t="elementary">Elementary</dd>
-        </dl>
-      </div>
-      <div>
-        <h3 data-t="certificates">Certificates</h3>
-        <ul class="cs-certs">
-          <li><a class="cs-cert" href="https://www.credly.com/badges/037c7869-081d-402e-b6ff-09571951d261/linked_in_profile"><img src="img/cert-google-cybersecurity.png" width="360" height="360" loading="lazy" alt="Google Cybersecurity certificate" data-alt="p-cyber"></a></li>
-          <li><a class="cs-cert" href="https://www.coursera.org/account/accomplishments/specialization/HH3UFKAZKP61"><img src="img/cert-meta-front-end.png" width="360" height="360" loading="lazy" alt="Meta Front-End Developer certificate" data-alt="p-meta"></a></li>
-          <li><a class="cs-cert" href="https://www.credly.com/badges/df92f3bf-623a-43e8-b3de-2ced1478bf08/linked_in_profile"><img src="img/cert-google-data-analytics.png" width="360" height="360" loading="lazy" alt="Google Data Analytics certificate" data-alt="p-data"></a></li>
-          <li><a class="cs-cert" href="https://www.credly.com/badges/68a847d3-19bb-436c-8f12-b327d6da168d/email"><img src="img/cert-cisco-networking-basics.png" width="360" height="360" loading="lazy" alt="Cisco Networking Basics badge" data-alt="p-cisco"></a></li>
+        <ul class="nav-links">
+            <li><a href="https://behance.net/joaopgb" target="_blank">Portfolio</a></li>
+            <li><a href="https://github.com/joaopgbarboza" target="_blank">Github</a></li>
+            <li><a href="https://www.linkedin.com/in/joaopedrogb" target="_blank">Contact</a></li>
+            
         </ul>
-        <p class="also" data-t="also">Also SOC Analyst and Cybersecurity Awareness (IBSEC), Introduction to Cybersecurity and Networking Devices (Cisco), Azure Cloud Services (Microsoft), Digital Marketing (Google) and Agile Projects with Scrum (DIO).</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="work" id="work" aria-labelledby="work-title">
-  <div class="wrap">
-    <h2 class="title" id="work-title" data-t="work">Work</h2>
-  </div>
-
-  <article class="ez">
-    <figure class="ez-hero"><img src="img/ezbank-phones.jpg" width="2200" height="1650" loading="lazy" alt="Two phones floating on black: the EZBANK home screen with balance and transactions, and a screen with an expenses chart." data-alt="p-ez"></figure>
-    <div class="wrap ez-text">
-      <h3>EZBANK</h3>
-      <p class="meta" data-t="ez-meta">Concept, 2025</p>
-      <p data-t="ez">A banking app with the features I liked best in other banking apps. I designed the brand, the design system and the interface.</p>
-      <p><a class="go" href="https://www.behance.net/gallery/230225115/EZBANK-APP" data-t="behance">View on Behance</a></p>
-    </div>
-    <div class="pair wrap">
-      <img src="img/ezbank-logo.jpg" width="1280" height="719" loading="lazy" alt="Four versions of the EZBANK logo. The first three are marked too rigid, unbalanced and meaningless; the last one is orange, on its construction grid." data-alt="p-ez-logo">
-      <img src="img/ezbank-kit.jpg" width="1280" height="719" loading="lazy" alt="EZBANK interface kit: type, buttons, menu icons, app icons, colours, spacing and form fields." data-alt="p-ez-kit">
-    </div>
-  </article>
-
-  <article class="cof">
-    <div class="wrap feature">
-      <img src="img/coffusion-pour.jpg" width="1437" height="1023" loading="lazy" alt="Milk poured into a cup of coffee, with the white Coffusion wordmark at the top left." data-alt="p-pour">
-      <div>
-        <h3>Coffusion</h3>
-        <p class="meta" data-t="cof-meta">Personal project, 2025</p>
-        <p data-t="cof">A coffee brand and training app. It comes from my time as a barista, when I struggled to learn the drinks and the beans. I designed the wordmark, the colours, the packaging and the app.</p>
-        <p><a class="go" href="https://www.behance.net/gallery/243777693/Coffusion" data-t="behance">View on Behance</a></p>
-      </div>
-    </div>
-    <div class="pair wrap">
-      <img src="img/coffusion-cup.jpg" width="1200" height="852" loading="lazy" alt="Takeaway cup with the Coffusion wordmark and a pattern of blue, crimson and cream gems." data-alt="p-cup">
-      <img src="img/coffusion-tote.jpg" width="1200" height="852" loading="lazy" alt="Canvas tote bag with the same wordmark and gem pattern, in window light." data-alt="p-tote">
-    </div>
-  </article>
-
-  <article class="wrap programs" id="programs">
-    <div class="trio">
-      <figure><img src="img/spl-crescer-after.jpg" width="900" height="720" loading="lazy" data-name="Crescer" alt="Crescer logo, after the redesign."></figure>
-      <figure><img src="img/spl-academia-after.jpg" width="900" height="720" loading="lazy" data-name="Academia SPL" alt="Academia SPL logo, after the redesign."></figure>
-      <figure><img src="img/spl-talentos-after.jpg" width="900" height="720" loading="lazy" data-name="Construindo Talentos" alt="Construindo Talentos logo, after the redesign."></figure>
-    </div>
-    <div class="cap">
-      <h3 data-t="programs">Internal programs</h3>
-      <p class="meta">SPL Engenharia, 2025–2026</p>
-      <p data-t="programs-text">New logos for the company’s internal programs. Each one is built around the boomerang in SPL’s own symbol, so together they read as one family.</p>
-      <p class="cap-acts"><button class="cs-button button-label" type="button" id="before-button">See before</button> <a class="go" href="https://www.behance.net/gallery/244320325/Redesign-Programas-Internos-SPL" data-t="behance">View on Behance</a></p>
-    </div>
-  </article>
-
-  <div class="wrap trios">
-    <article>
-      <a class="cover" href="https://www.behance.net/gallery/216481041/Little-Lemon-Web-App"><img src="img/little-lemon-cover.jpg" width="1200" height="852" loading="lazy" alt="Little Lemon on Behance: restaurant photos, the lemon logo and a yellow field." data-alt="p-lemon"></a>
-      <h3>Little Lemon</h3>
-      <p class="meta" data-t="lemon-meta">Concept, 2024. Figma, React</p>
-      <p data-t="lemon">Web app for a family-run Mediterranean restaurant, from the persona to the front end.</p>
-    </article>
-    <article>
-      <a class="cover" href="https://finco-website.vercel.app/"><img src="img/finco.jpg" width="1400" height="654" loading="lazy" alt="Finco website: a wallet with banknotes tinted purple, a money bag icon and the headline in Portuguese." data-alt="p-finco"></a>
-      <h3>Finco</h3>
-      <p class="meta" data-t="finco-meta">Website, 2023</p>
-      <p data-t="finco">Landing page for a finance outsourcing service in Brazil.</p>
-    </article>
-    <article>
-      <a class="cover" href="https://github.com/joaopgbarboza/weather-api"><img src="img/weather-api.jpg" width="1400" height="658" loading="lazy" alt="Weather API on GitHub: a card showing 25 degrees and clear sky in Seoul." data-alt="p-weather"></a>
-      <h3>Weather API</h3>
-      <p class="meta" data-t="weather-meta">Code on GitHub. JavaScript, jQuery</p>
-      <p data-t="weather">Web app to check the current weather in any city.</p>
-    </article>
-  </div>
-
-  <div class="wrap">
-    <ul class="index">
-      <li><span>2025</span><b>Greena</b><span data-t="greena">Online shop for a premium matcha brand</span><a class="go" href="https://www.behance.net/gallery/217232003/Greena-Premium-Matcha-E-commerce">Behance<span class="sr">, Greena</span></a></li>
-      <li><span>2025</span><b data-t="selenium">Browser automation</b><span data-t="selenium-text">My first automation with Selenium</span></li>
-      <li><span>2019</span><b>Zooppa</b><span data-t="zooppa">Invited to propose a wall for their new office in New York</span></li>
-      <li><span>2016–2018</span><b>All Doctors</b><span data-t="doctors">App menu and landing page</span><a class="go" href="https://www.behance.net/gallery/231429835/ALL-DOCTORS-App-Menu-Landing-Page">Behance<span class="sr">, All Doctors</span></a></li>
-      <li><span>2016</span><b data-t="instagram">Instagram for the web</b><span data-t="instagram-text">Experimental redesign</span><a class="go" href="https://www.behance.net/gallery/33731032/Experimental-Redesign-Instagram-Web-Version-2016">Behance<span class="sr" data-t="instagram-link">, Instagram for the web</span></a></li>
+        
+        
+    </nav>
+    <ul class="mobile-nav">
+        <li><a href="https://behance.net/joaopgb" target="_blank">Portfolio</a></li>
+        <li><a href="https://github.com/joaopgbarboza" target="_blank">Github</a></li>
+        <li><a href="https://www.linkedin.com/in/joaopedrogb" target="_blank">Contact</a></li>
+        
     </ul>
-  </div>
-</section>
-
-<section class="lettering" id="lettering" aria-labelledby="lettering-title">
-  <div class="wrap head">
-    <h2 class="title" id="lettering-title">Lettering</h2>
-    <p data-t="lettering-text">Letters drawn by hand with brush, pen and marker. I sign them as Caligrafizmo.</p>
-    <div class="arrows">
-      <button type="button" class="cs-button" id="strip-prev" aria-label="Previous pieces" data-label="n-prev" aria-controls="strip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button>
-      <button type="button" class="cs-button" id="strip-next" aria-label="Next pieces" data-label="n-next" aria-controls="strip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
+    <button class="hamburger">
+        <div class="bar"></div>
+    </button>
+    <div class="background">
+        <h2 class="back-text">+</h2>
+        <img class="arrow" src="./arrow-up.png" alt="">
     </div>
-  </div>
-  <ul class="strip" id="strip" tabindex="0" aria-label="Lettering pieces" data-label="n-strip">
-    <li style="--r:900/855;--h:1"><img src="img/lettering-espana.jpg" width="900" height="855" loading="lazy" alt="The word España in white script over a black and white photo of a narrow street and a church tower." data-alt="p-espana"><span>España</span></li>
-    <li style="--r:740/988;--h:.86"><img src="img/lettering-savage.jpg" width="740" height="988" loading="lazy" alt="The word Savage in violet brush letters over fallen tree trunks." data-alt="p-savage"><span data-t="savage">Savage, from the series Wild, 2024</span></li>
-    <li style="--r:1000/861;--h:.72"><img src="img/lettering-inspire.jpg" width="1000" height="861" loading="lazy" alt="Inspire Creativity in white script on black, with one orange accent." data-alt="p-inspire"><span>Inspire creativity</span></li>
-    <li style="--r:800/919;--h:1"><img src="img/lettering-shodo.jpg" width="800" height="919" loading="lazy" alt="Two Japanese characters in black ink on paper, next to an ink stone and a brush." data-alt="p-shodo"><span><span lang="ja">永久</span><span data-t="eternity">, “eternity”, in shodo</span></span></li>
-    <li style="--r:1100/805;--h:.8"><img src="img/lettering-glass.jpg" width="1100" height="805" loading="lazy" alt="The word Lettering in light blue blackletter on a window, casting its shadow on the wall behind." data-alt="p-glass"><span data-t="glass">On window glass</span></li>
-    <li style="--r:740/988;--h:.94"><img src="img/lettering-wild.jpg" width="740" height="988" loading="lazy" alt="Angular golden letters in front of a carved wooden bird, lit from behind." data-alt="p-wild"><span data-t="wild">From the series Wild, 2024</span></li>
-    <li style="--r:1000/784;--h:.7"><img src="img/lettering-galpao.jpg" width="1000" height="784" loading="lazy" alt="Stack of dance programmes with a red and white script title." data-alt="p-galpao"><span data-t="dance">Dance festival by Galpão 1, 2015</span></li>
-    <li style="--r:900/887;--h:.9"><img src="img/lettering-blackletter.jpg" width="900" height="887" loading="lazy" alt="Large black blackletter character over an aerial photo of snowy mountains." data-alt="p-blackletter"><span data-t="blackletter">Blackletter</span></li>
-    <li style="--r:1000/736;--h:.76"><img src="img/lettering-sao-paulo.jpg" width="1000" height="736" loading="lazy" alt="São Paulo in blue marker script on paper." data-alt="p-sao-paulo"><span data-t="marker">São Paulo, in marker</span></li>
-    <li style="--r:800/944;--h:1"><img src="img/lettering-janeiro.jpg" width="800" height="944" loading="lazy" alt="Calendar page for January. The word Janeiro is built with pieces of pasta." data-alt="p-janeiro"><span data-t="pasta">Tipolendário, a calendar in pasta type, with Naemy Novachi, 2015</span></li>
-  </ul>
-  <div class="wrap"><p class="more"><a class="go" href="https://www.behance.net/gallery/95329349/Calligraphy-and-Lettering" data-t="more">More on Behance</a></p></div>
-</section>
-
-<section class="career" id="career" aria-labelledby="career-title">
-  <div class="wrap">
-    <div class="head">
-      <h2 class="title" id="career-title" data-t="career">Career</h2>
-      <p data-t="career-text">Newest first. The further right a role starts, the longer ago it ended; the bar is how long it lasted.</p>
+    <div class="hero">
+        
+        <div class="content">
+            <div class="logo-container">
+                <img class="logo" src="./logo-cybearshield.png" alt="cybearshield logo">
+            </div>
+            <div class="text">
+                <h1>CyBearShield</h1>
+                <p>> Design and Business</p>
+            </div>
+            <div class="container-earth">
+                <img class="earth" src="./earth-europe.png" alt="globe 3D illustration">
+            </div>
+        </div>
+        
     </div>
-    <div class="time" id="time">
-      <div class="years" id="years" aria-hidden="true"></div>
-      <ol>
-        <li data-from="2026-03" style="--a:0;--d:.83"><i></i><h3 data-t="supervisor">Marketing Supervisor</h3><p class="meta" data-t="supervisor-meta">SPL Engenharia, São Paulo. Mar 2026 to now</p><p data-t="supervisor-text">I lead the Institutional Marketing &amp; Branding team: creative, content and internal communication. I also build the design systems, in Claude and Figma, that automate our internal communication materials.</p></li>
-        <li data-from="2025-08" data-to="2026-03" style="--a:.75;--d:.67"><i></i><h3 data-t="senior">Senior Designer</h3><p class="meta" data-t="senior-meta">SPL Engenharia, São Paulo. Aug 2025 to Mar 2026</p><p data-t="senior-text">I set up a new way to report data for the creative team, helped build an internal feature from logo to interface, and worked in print, video and motion.</p></li>
-        <li data-from="2023-03" data-to="2024-11" style="--a:2.08;--d:1.75"><i></i><h3 data-t="visual">Visual Designer</h3><p class="meta" data-t="visual-meta">TURN TRUST, London, part-time. Mar 2023 to Nov 2024</p><p data-t="visual-text">Menus, ads, chalkboard art, event graphics and photography for the coffee shop The Living Room Club.</p></li>
-        <li data-from="2021-07" data-to="2023-02" style="--a:3.83;--d:1.67"><i></i><h3 data-t="graphic">Graphic Designer</h3><p class="meta" data-t="fosco-meta">Estúdio Fosco, freelance, remote. Jul 2021 to Feb 2023</p><p data-t="fosco-text">Social media content and layout for several clients.</p></li>
-        <li data-from="2020-07" data-to="2022-08" style="--a:4.33;--d:2.17"><i></i><h3 data-t="art">Art Director</h3><p class="meta" data-t="art-meta">BRA Design Studio, remote. Jul 2020 to Aug 2022</p><p data-t="art-text">I led branding projects, in digital and print, for food and dairy companies.</p></li>
-        <li data-from="2016-07" data-to="2020-06" style="--a:6.5;--d:4"><i></i><h3 data-t="creative">Creative Director</h3><p class="meta" data-t="creative-meta">Bora Lifestyle, São Paulo. Jul 2016 to Jun 2020</p><p data-t="creative-text">I ran the design team and the online shops: SEO, UX, A/B tests, and marketplaces from Amazon to Mercado Libre.</p></li>
-        <li data-from="2016-07" data-to="2018-12" style="--a:8;--d:2.5"><i></i><h3 data-t="ux">UX/UI Designer</h3><p class="meta" data-t="ux-meta">All Doctors, freelance. Jul 2016 to Dec 2018</p></li>
-        <li data-from="2016-07" data-to="2016-12" style="--a:10;--d:.5"><i></i><h3 data-t="intern">Graphic design intern</h3><p class="meta" data-t="intern-meta">Amho Medicamentos. Jul to Dec 2016</p></li>
-        <li data-from="2015-11" data-to="2016-03" style="--a:10.75;--d:.42"><i></i><h3 data-t="graphic">Graphic Designer</h3><p class="meta" data-t="giacko-meta">Giacko Studio, freelance. Nov 2015 to Mar 2016</p></li>
-        <li data-from="2014-08" data-to="2014-12" style="--a:12;--d:.42"><i></i><h3>Game Designer</h3><p class="meta" data-t="game-meta">Baugames, freelance. Aug to Dec 2014</p><p data-t="game-text">Sprites for a surf game in Unity.</p></li>
-      </ol>
-      <div class="brands">
-        <p data-t="brands">Brands I worked on at BRA&nbsp;Design&nbsp;Studio</p>
-        <ul><li>Ceratti</li><li>Cargill</li><li>Lactalis</li><li>Verde Campo</li><li>Vigor</li><li>BRF</li></ul>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section class="contact" id="contact" aria-labelledby="contact-title">
-  <div class="contact-rings"></div>
-  <div class="cs-panel">
-    <div class="cs-panel-content">
-      <div class="cs-panel-symbol"><img class="cs-symbol" src="img/symbol-sphere.svg" width="128" height="128" alt=""></div>
-      <h2 class="title" id="contact-title" data-t="contact">Contact</h2>
-      <p class="clock"><span data-t="write">Write to me in Portuguese or English.</span><span id="clock"></span></p>
-      <p class="mail"><a href="mailto:joaopgbarboza@gmail.com">joaopgbarboza<wbr>@gmail.com</a></p>
-      <ul class="links">
-        <li><a class="go" href="https://www.linkedin.com/in/joaopedrogb">LinkedIn</a></li>
-        <li><a class="go" href="https://www.behance.net/joaopgb">Behance</a></li>
-        <li><a class="go" href="https://github.com/joaopgbarboza">GitHub</a></li>
-      </ul>
-    </div>
-  </div>
-  <footer class="cs-footer">
-    <p data-t="rights">© 2026 Cybearshield. Designed and signed by João Pedro Barboza.</p>
-    <p class="fine" data-t="credits">Background images by Faded Gallery, on Unsplash. Set in Prosto One.</p>
-  </footer>
-</section>
-
-</main>
-
-<script src="js/pt.js"></script>
-<script src="js/site.js"></script>
 </body>
 </html>
