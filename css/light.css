@@ -1,0 +1,49 @@
+/* Light mode. The same system on a white ground: only the values change.
+   Yellow is unreadable as text on white, so here it answers as a marker behind the words. */
+:root[data-mode="light"] {
+  color-scheme: light;
+  --surface-base: #ffffff;
+  --surface-glass: rgba(255, 255, 255, .8);
+  --surface-control: rgba(255, 255, 255, .4);
+  --border-glass: #d6d2df;
+  --border-glass-end: #ebe9f0;
+  --border-control: rgba(11, 11, 15, .3);
+  --border-divider: rgba(11, 11, 15, .42);
+  --border-focus: #0b0b0f;
+  --text-primary: #0b0b0f;
+  --text-body: rgba(11, 11, 15, .82);
+  --text-muted: #6d6874;
+  --text-note: #66616d;
+  --accent-mint: #007d58;
+  --shadow-panel: 0 15px 30px rgba(11, 11, 15, .14);
+  --shadow-card: 0 10px 20px rgba(11, 11, 15, .12);
+  --shadow-card-hover: 0 15px 26px rgba(11, 11, 15, .16);
+  --shadow-menu: 0 10px 20px rgba(11, 11, 15, .1);
+  --shadow-button-hover: 2px 2px 20px 2px rgba(11, 11, 15, .08);
+  --line: rgba(11, 11, 15, .16);
+  --years: rgba(11, 11, 15, .1);
+  --menu-fill: rgba(255, 255, 255, .96);
+}
+[data-mode="light"] .in-dark { display: none; }
+[data-mode="light"] .in-light { display: block; }
+[data-mode="light"] .loop-glass { background-image: url(../img/loop-light.jpg); }
+[data-mode="light"] .contact-rings { background-image: url(../img/rings-light.jpg); }
+[data-mode="light"] .trio figure { outline: 1px solid var(--line); outline-offset: -1px; }
+[data-mode="light"] :focus-visible { box-shadow: 0 0 0 3px var(--accent-signal); }
+@media (hover: hover) { [data-mode="light"] [data-at]:hover { border-color: var(--text-primary); } }
+[data-mode="light"] :is(.cs-nav-link, .cs-menu-link, .go, .mail a):hover { background: linear-gradient(transparent 48%, var(--accent-signal) 48% 78%, transparent 78%); color: var(--text-primary); }
+
+/* EZBANK keeps its own black ground in both modes */
+[data-mode="light"] .ez {
+  color-scheme: dark;
+  --border-divider: rgba(255, 255, 255, .4);
+  --border-focus: var(--accent-signal);
+  --text-primary: #ffffff;
+  --text-body: rgba(255, 255, 255, .85);
+  --text-note: #8e8989;
+  color: var(--text-body);
+}
+[data-mode="light"] .ez .go:hover { background: none; color: var(--accent-signal); }
+
+/* The changed page opens as a circle from the switch */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
