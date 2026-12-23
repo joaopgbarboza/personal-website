@@ -1,0 +1,144 @@
+/* Cybearshield design system: tokens. Colour, type, space, radius, shadow and blur. */
+:root {
+  --surface-base:#0b0b0f;
+  --surface-glass:rgba(11, 11, 15, 0.8);
+  --surface-control:#1b1b1b38;
+  --border-glass:#443e51;
+  --border-glass-end:#191622;
+  --border-control:rgba(255, 255, 255, 0.2);
+  --border-divider:rgba(255, 255, 255, 0.4);
+  --border-focus:var(--accent-signal);
+  --text-primary:#ffffff;
+  --text-body:rgba(255, 255, 255, 0.85);
+  --text-muted:#8a8585;
+  --text-note:#8e8989;
+  --accent-signal:#fbff00;
+  --accent-on-signal:#1b1b1b;
+  --accent-mint:#00ffb2;
+  --symbol-cyan:#00bce0;
+  --symbol-sky:#50bbe0;
+  --symbol-steel:#4993c5;
+  --symbol-cobalt:#2a78b1;
+  --symbol-deep:#0060a9;
+  --symbol-flat:#4674b0;
+  --shadow-panel:0 15px 20px rgba(0, 0, 0, 0.5);
+  --shadow-card:0 10px 15px rgba(0, 0, 0, 0.4);
+  --shadow-card-hover:0 15px 20px rgba(0, 0, 0, 0.3);
+  --shadow-menu:0 10px 10px rgba(0, 0, 0, 0.2);
+  --shadow-button-hover:2px 2px 20px 2px rgba(219, 219, 219, 0.1);
+}
+:root {
+  --space-8:0.5rem;
+  --space-10:10px;
+  --space-12:12px;
+  --space-15:15px;
+  --space-16:1rem;
+  --space-20:20px;
+  --space-22:1.4rem;
+  --space-25:25px;
+  --space-30:30px;
+  --space-40:40px;
+  --space-48:3rem;
+  --space-64:4rem;
+  --space-70:70px;
+  --space-72:4.5rem;
+  --space-80:5rem;
+  --space-90:90px;
+  --space-144:9rem;
+  --radius-control:20px;
+  --radius-panel:40px;
+  --radius-round:50%;
+  --blur-panel:12px;
+  --blur-control:10px;
+  --size-symbol:8rem;
+  --size-content:80%;
+  --size-globe:40rem;
+  --size-button:204px;
+  --size-portrait:250px;
+  --size-card-media:220px;
+  --size-badge:150px;
+  --size-tech:45px;
+  --size-tech-step:110px;
+  --breakpoint-menu:976px;
+  --breakpoint-compact:719px;
+  --font-display:"Prosto One", system-ui, sans-serif;
+  --font-body:system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+}
+.display-xl {
+  font-family:var(--font-display);
+  font-size:96px;
+  line-height:1.235;
+  font-weight:700;
+}
+.display-lg {
+  font-family:var(--font-display);
+  font-size:64px;
+  line-height:1.235;
+  font-weight:700;
+}
+.display-md {
+  font-family:var(--font-display);
+  font-size:35.2px;
+  line-height:1.235;
+  font-weight:700;
+}
+.title-section {
+  font-family:var(--font-display);
+  font-size:28.8px;
+  line-height:1.235;
+  font-weight:700;
+}
+.tagline {
+  font-family:var(--font-body);
+  font-size:24px;
+  line-height:1.33;
+  font-weight:400;
+}
+.greeting {
+  font-family:var(--font-body);
+  font-size:24px;
+  line-height:1.33;
+  font-weight:700;
+}
+.copy {
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.33;
+  font-weight:400;
+}
+.nav-link {
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.33;
+  font-weight:400;
+}
+.menu-link {
+  font-family:var(--font-body);
+  font-size:19.2px;
+  line-height:1.33;
+  font-weight:400;
+}
+.note {
+  font-family:var(--font-body);
+  font-size:17.6px;
+  line-height:1.33;
+  font-weight:400;
+}
+.button-label {
+  font-family:var(--font-body);
+  font-size:13.333px;
+  line-height:16px;
+  font-weight:400;
+}
+.button-label-sm {
+  font-family:var(--font-body);
+  font-size:11.2px;
+  line-height:14px;
+  font-weight:400;
+}
+@font-face {
+  font-family:"Prosto One";
+  src:url(../fonts/ProstoOne-Regular.woff2) format("woff2");
+  font-weight:400;
+  font-display:swap;
+}
