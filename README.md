@@ -22,6 +22,7 @@ python -m http.server
 | `css/site.css` | Layout of this page |
 | `css/light.css` | Values for light mode |
 | `img/` | Pictures, logos and the favicon |
+| `img/share.jpg` | The picture that WhatsApp, LinkedIn and others show with the link |
 | `fonts/` | Prosto One and its licence |
 
 ## Change a text
