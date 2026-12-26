@@ -6,7 +6,7 @@ window.PT = {
   "n-top": "Cybearshield, voltar ao topo",
   "n-mode": "Modo claro",
   "tagline": "> Branding e Negócios",
-  "intro": "Lidero marketing e branding na SPL Engenharia, em São Paulo. Crio as identidades, os design systems e as ferramentas web para outras pessoas usarem tudo isso.",
+  "intro": "Lidero marketing e branding na SPL Engenharia, em São Paulo. Crio as identidades, os design systems e as ferramentas web.",
   "see-work": "Ver trabalhos",
   "about": "Sobre",
   "p-portrait": "João Barboza, de cabelo castanho curto e barba, com camiseta azul-marinho diante de um fundo cinza.",
