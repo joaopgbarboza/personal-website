@@ -109,6 +109,7 @@ window.PT = {
   "credits": "Imagens de fundo de Faded Gallery, no Unsplash. Títulos em Prosto One.",
   "to-top": "Voltar ao topo",
   "menu-close": "Fechar",
+  "new-tab": "Abre em outra aba",
 
   /* Words that site.js writes; their English is in site.js */
   "to": "a",
