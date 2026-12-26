@@ -40,7 +40,6 @@
   /* English and Brazilian Portuguese. The page itself is in English and pt.js holds the Portuguese;
      these are the few English words that this script writes. */
   const EN = {
-    open: 'Open menu', close: 'Close menu', before: 'See before', after: 'See after',
     'logo-before': '{name} logo, before the redesign.', 'logo-after': '{name} logo, after the redesign.',
     to: 'to', 'to-now': 'to', now: 'now',
     time: 'It is {time} in São Paulo.', switch: 'PT, mudar para português',
@@ -48,55 +47,60 @@
   const PT = { ...EN, ...window.PT };
   let words = EN;
 
-  /* Menu, up to 976 px */
-  const button = $('menu-button'), menu = $('menu');
-  const isOpen = () => button.getAttribute('aria-expanded') === 'true';
-  const nameMenu = () => button.setAttribute('aria-label', isOpen() ? words.close : words.open);
-  const setMenu = on => {
-    button.setAttribute('aria-expanded', on);
-    menu.toggleAttribute('data-open', on);
-    nameMenu();
-  };
-  button.addEventListener('click', () => setMenu(!isOpen()));
-  menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
-  document.addEventListener('click', e => { if (isOpen() && !e.target.closest('.bar')) setMenu(false); });
+  /* Side menu */
+  const drawer = $('drawer');
+  $('menu-button').addEventListener('click', () => drawer.showModal());
+  $('drawer-close').addEventListener('click', () => drawer.close());
+  drawer.addEventListener('click', e => { if (e.target === drawer || e.target.closest('a')) drawer.close(); });
 
-  /* Internal programs, before and after the redesign */
-  const swap = $('before-button'), logos = [...document.querySelectorAll('#programs img')];
-  const twin = (src, on) => src.replace(on ? '-after' : '-before', on ? '-before' : '-after');
-  let before = false;
-  const nameLogos = () => {
-    for (const i of logos) i.alt = words[before ? 'logo-before' : 'logo-after'].replace('{name}', i.dataset.name);
-    swap.textContent = before ? words.after : words.before;
+  /* Work: the list marks the project that is in view */
+  const projects = [...document.querySelectorAll('.project')];
+  const mark = () => {
+    const middle = innerHeight * .55, on = projects.findLast(p => p.getBoundingClientRect().top < middle) ?? projects[0];
+    for (const a of document.querySelectorAll('.names a')) a.hash === '#' + on.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
   };
-  swap.addEventListener('pointerenter', () => logos.forEach(i => { new Image().src = twin(i.getAttribute('src'), true); }), { once: true });
-  swap.addEventListener('click', () => {
-    before = !before;
-    for (const i of logos) i.src = twin(i.getAttribute('src'), before);
-    nameLogos();
-  });
+  /* the bar takes the colours of the lettering section while it lies over it */
+  const bar = document.querySelector('.bar'), flip = document.querySelector('.flip');
+  const cover = () => { const f = flip.getBoundingClientRect(), b = bar.offsetHeight / 2; bar.classList.toggle('over', f.top - 72 < b && f.bottom + 72 > b); };
+  addEventListener('scroll', () => { mark(); cover(); }, { passive: true });
+  mark();
+  cover();
+  const nameLogos = () => { for (const i of document.querySelectorAll('[data-logo]')) i.alt = words['logo-' + i.dataset.logo].replace('{name}', i.dataset.name); };
 
-  /* Lettering strip */
+  /* Lettering: the row of pictures moves by swipe, by its scroll bar, with the arrow keys, or dragged with the mouse */
   const strip = $('strip');
+  const places = () => {
+    const pad = parseFloat(getComputedStyle(strip).scrollPaddingLeft) || 0;
+    return [...strip.children].map(c => c.offsetLeft - strip.offsetLeft - pad);
+  };
   const step = dir => {
-    const left = strip.scrollLeft, pad = parseFloat(getComputedStyle(strip).scrollPaddingLeft) || 0;
-    const at = [...strip.children].map(c => c.offsetLeft - strip.offsetLeft - pad);
+    const left = strip.scrollLeft, at = places();
     const to = dir > 0 ? at.find(x => x > left + 4) : at.filter(x => x < left - 4).pop();
     strip.scrollTo({ left: to ?? (dir > 0 ? strip.scrollWidth : 0), behavior: calm.matches ? 'auto' : 'smooth' });
   };
-  const ends = () => {
-    $('strip-prev').disabled = strip.scrollLeft < 4;
-    $('strip-next').disabled = strip.scrollLeft > strip.scrollWidth - strip.clientWidth - 4;
-  };
-  $('strip-prev').addEventListener('click', () => step(-1));
-  $('strip-next').addEventListener('click', () => step(1));
   strip.addEventListener('keydown', e => {
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
     e.preventDefault();
     step(e.key === 'ArrowRight' ? 1 : -1);
   });
-  strip.addEventListener('scroll', ends, { passive: true });
-  new ResizeObserver(ends).observe(strip);
+  let held = null;
+  strip.addEventListener('dragstart', e => e.preventDefault());
+  strip.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button || e.offsetY > strip.clientHeight) return;
+    held = { x: e.clientX, left: strip.scrollLeft };
+    strip.setPointerCapture(e.pointerId);
+    strip.classList.add('held');
+  });
+  strip.addEventListener('pointermove', e => { if (held) strip.scrollLeft = held.left + held.x - e.clientX; });
+  const drop = () => {
+    if (!held) return;
+    held = null;
+    const left = strip.scrollLeft, near = places().reduce((a, b) => Math.abs(b - left) < Math.abs(a - left) ? b : a);
+    strip.scrollTo({ left: near, behavior: calm.matches ? 'auto' : 'smooth' });
+    setTimeout(() => { if (!held) strip.classList.remove('held'); }, 500);
+  };
+  strip.addEventListener('pointerup', drop);
+  strip.addEventListener('pointercancel', drop);
 
   /* Career: indent and bar in years, counted back from this month */
   const today = new Date(), now = today.getFullYear() * 12 + today.getMonth() + 1;
@@ -148,7 +152,6 @@
     lang.dataset.at = pt ? 2 : 1;
     lang.lang = pt ? 'en' : 'pt-BR';
     lang.setAttribute('aria-label', words.switch);
-    nameMenu();
     nameLogos();
     writeDates();
     tick();
@@ -177,8 +180,4 @@
   addEventListener('hashchange', () => { const to = asked(); if (to) { keep('lang', to); hold(() => speak(to)); } });
   if (asked()) keep('lang', asked());
   speak(root.dataset.lang === 'pt' ? 'pt' : 'en');
-
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && isOpen()) { setMenu(false); button.focus(); }
-  });
 }
