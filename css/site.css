@@ -1,4 +1,4 @@
-/* Layout of the page. Colour, type, radius and shadow come from tokens.css and cybearshield.css. */
+/* Layout of the page. Colour, type, radius and shadow come from tokens.css and components.css. */
 :root { color-scheme: dark; --gutter: clamp(20px, 2vw, 40px); --bar: 72px; --line: rgba(255, 255, 255, .16); --years: rgba(255, 255, 255, .07); --space: clamp(96px, 13vw, 200px); }
 * { box-sizing: border-box; min-width: 0; }
 [hidden] { display: none !important; }
@@ -34,8 +34,9 @@ section { position: relative; padding: var(--space) var(--gutter) 0; }
 .bar > * { position: relative; z-index: 1; }
 .text-button { justify-self: start; min-height: 44px; margin: 0 0 0 -10px; padding: 0 10px; border: 0; background: none; color: var(--text-primary); font: 400 1rem/1 var(--font-body); cursor: pointer; }
 .text-button:hover { color: var(--accent-signal); }
-.mark { display: flex; align-items: center; min-height: 44px; }
-.in-light { display: none; }
+.mark { display: grid; place-items: center; width: 44px; height: 44px; }
+.mark svg { width: 38px; height: 38px; fill: var(--text-primary); }
+.mark path { fill: var(--surface-base); }
 .switches { justify-self: end; display: flex; gap: 12px; }
 .lang, .mode { --cell: 26px; position: relative; flex: none; display: flex; gap: 4px; height: 34px; margin: 0; padding: 3px; border: 1px solid var(--border-control); border-radius: 17px; background: var(--surface-control); color: var(--text-note); font: 600 .8125rem/26px var(--font-body); cursor: pointer; }
 .lang { --cell: 30px; }
@@ -177,7 +178,7 @@ footer a:hover { text-decoration: underline; }
 /* Up to 976 px: one column, as on a phone */
 @media (max-width: 976px) {
   .bar { grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 12px; }
-  .bar .mark { order: -1; }
+  .bar .mark { order: -1; margin-left: -3px; }
   .bar .switches { order: 0; }
   .bar .text-button { order: 1; margin: 0 -10px 0 0; }
   .hero { --n: calc((100vw - 2 * var(--gutter)) / 4.8); --lw: clamp(860px, 190vw, 1240px); --room: calc(var(--lw) * .3); display: grid; grid-template-rows: auto auto 1fr auto; height: auto; min-height: max(100svh, 640px); padding: calc(var(--bar) + 16px) var(--gutter) 24px; }
@@ -262,8 +263,6 @@ footer a:hover { text-decoration: underline; }
   --text-primary: #ffffff; --text-body: rgba(255, 255, 255, .85); --text-muted: #8a8585; --text-note: #8e8989;
   --line: rgba(255, 255, 255, .16);
 }
-[data-mode="light"] :not(.over) > .mark .in-dark, [data-mode="light"] footer .in-dark, :root:not([data-mode="light"]) .over .in-dark { display: none; }
-[data-mode="light"] :not(.over) > .mark .in-light, [data-mode="light"] footer .in-light, :root:not([data-mode="light"]) .over .in-light { display: block; }
 [data-mode="light"] .photo { background-image: url(../img/loop-light.jpg); }
 [data-mode="light"] .rings { background-image: url(../img/rings-light.jpg); }
 @media (hover: hover) { .strip { cursor: grab; } .strip.held { cursor: grabbing; scroll-snap-type: none; } }

@@ -3,7 +3,7 @@
 window.PT = {
   "skip": "Pular para o conteúdo",
   "menu-open": "Menu",
-  "n-top": "Cybearshield, voltar ao topo",
+  "n-top": "Voltar ao topo",
   "n-mode": "Modo claro",
   "tagline": "> Branding e Negócios",
   "intro": "Lidero marketing e branding na SPL Engenharia, em São Paulo. Crio as identidades, os design systems e as ferramentas web.",
@@ -105,7 +105,7 @@ window.PT = {
   "game-text": "Sprites para um jogo de surfe feito em Unity.",
   "contact": "Contato",
   "write": "Escreva para mim em português ou inglês.",
-  "rights": "© 2026 Cybearshield. Criado e assinado por João Pedro Barboza.",
+  "rights": "© 2026. Criado e assinado por João Pedro Barboza.",
   "credits": "Imagens de fundo de Faded Gallery, no Unsplash. Títulos em Prosto One.",
   "to-top": "Voltar ao topo",
   "menu-close": "Fechar",

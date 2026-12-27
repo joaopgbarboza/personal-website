@@ -20,8 +20,8 @@ Opening `index.html` with a double click works too, but the browser then shows t
 | `js/pt.js` | The same text in Brazilian Portuguese |
 | `js/site.js` | Language switch, dark and light switch, side menu, project list, lettering row, career timeline, clock |
 | `js/letters.js` | The glass made of letters in the opening |
-| `css/tokens.css` | Colours, type, spacing and shadows of the Cybearshield design system |
-| `css/cybearshield.css` | Components of the design system |
+| `css/tokens.css` | Colours, type, spacing and shadows of the design system |
+| `css/components.css` | Components of the design system |
 | `css/site.css` | Layout of this page; the values for light mode are at the end |
 | `img/` | Pictures, logos and the favicon |
 | `img/share.jpg` | The picture that WhatsApp, LinkedIn and others show with the link |
