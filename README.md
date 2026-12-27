@@ -31,6 +31,10 @@ Opening `index.html` with a double click works too, but the browser then shows t
 
 Each translated text in `index.html` has a name in `data-t`, such as `data-t="intro"`. Change the English there and the Portuguese under the same name in `js/pt.js`. Picture descriptions work the same way, with `data-alt`.
 
+## Change a style or a script
+
+In `index.html`, the address of each CSS and JavaScript file, `js/pt.js` included, ends in a code, such as `css/site.css?v=1a2b3c`. Browsers keep these files for up to four hours, so change the code whenever you change the file. Any new code works, and every visitor then gets the new file at once.
+
 ## Add a link
 
 A link to another site takes `target="_blank" rel="noopener" aria-describedby="new-tab"`, like the ones already there. It then opens in another tab, and screen readers say so. Links to a part of this page, such as `#work`, take none of that.

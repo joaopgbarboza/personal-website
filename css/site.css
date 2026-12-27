@@ -1,5 +1,5 @@
 /* Layout of the page. Colour, type, radius and shadow come from tokens.css and components.css. */
-:root { color-scheme: dark; --gutter: clamp(20px, 2vw, 40px); --bar: 72px; --line: rgba(255, 255, 255, .16); --years: rgba(255, 255, 255, .07); --space: clamp(96px, 13vw, 200px); }
+:root { color-scheme: dark; --gutter: clamp(20px, 2vw, 40px); --bar: 72px; --line: rgba(255, 255, 255, .16); --years: rgba(255, 255, 255, .07); --space: clamp(96px, 13vw, 200px); --edge: 144px; }
 * { box-sizing: border-box; min-width: 0; }
 [hidden] { display: none !important; }
 .wait body { visibility: hidden; }
@@ -35,7 +35,7 @@ section { position: relative; padding: var(--space) var(--gutter) 0; }
 .text-button { justify-self: start; min-height: 44px; margin: 0 0 0 -10px; padding: 0 10px; border: 0; background: none; color: var(--text-primary); font: 400 1rem/1 var(--font-body); cursor: pointer; }
 .text-button:hover { color: var(--accent-signal); }
 .mark { display: grid; place-items: center; width: 44px; height: 44px; }
-.mark svg { width: 38px; height: 38px; fill: var(--text-primary); }
+.mark circle { fill: var(--text-primary); }
 .mark path { fill: var(--surface-base); }
 .switches { justify-self: end; display: flex; gap: 12px; }
 .lang, .mode { --cell: 26px; position: relative; flex: none; display: flex; gap: 4px; height: 34px; margin: 0; padding: 3px; border: 1px solid var(--border-control); border-radius: 17px; background: var(--surface-control); color: var(--text-note); font: 600 .8125rem/26px var(--font-body); cursor: pointer; }
@@ -133,10 +133,11 @@ section { position: relative; padding: var(--space) var(--gutter) 0; }
 .index b { color: var(--text-primary); font-weight: 600; }
 .index span:first-child { color: var(--text-note); font-variant-numeric: tabular-nums; }
 
-/* Lettering: the section in the opposite mode. The two modes meet in squares, 8 x 24 to a tile. */
-.flip { z-index: 1; margin-top: calc(var(--space) + 144px); padding-block: clamp(56px, 8vw, 128px); background: var(--surface-base); color: var(--text-body); }
-.flip::before, .flip::after { content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 144px; background: var(--surface-base); --tile: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAYCAYAAADH2bwQAAAAOUlEQVR42mNgYGD4z0At8J8An7BOXPSgMYEsSeIV0daE/wRNYCQ2xAbSBCYkNiOaHCOMIGgCIz4FACbsNtV4OP4vAAAAAElFTkSuQmCC) 0 0 / 48px 144px repeat-x; -webkit-mask: var(--tile); mask: var(--tile); image-rendering: pixelated; pointer-events: none; }
-.flip::after { bottom: auto; top: calc(100% - 1px); transform: scaleY(-1); }
+/* Lettering: the section in the opposite mode. The two modes meet in squares of one --dot, over a height of --edge.
+   They are a drawing, not a picture, so they stay sharp on every screen. Narrow screens get smaller squares, and phones twice as many rows. */
+.flip { --dot: 6px; --dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='26' viewBox='0 0 8 26' shape-rendering='crispEdges'%3E%3Cpath d='M0 1h1v1h-1zM2 3h1v1h-1zM6 3h1v1h-1zM0 5h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM6 5h1v1h-1zM0 7h1v1h-1zM2 7h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM0 9h1v1h-1zM2 9h1v1h-1zM4 9h1v1h-1zM6 9h1v1h-1zM1 10h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM0 11h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM6 11h1v1h-1zM1 12h1v1h-1zM3 12h1v1h-1zM5 12h1v1h-1zM7 12h1v1h-1zM0 13h1v1h-1zM2 13h1v1h-1zM4 13h1v1h-1zM6 13h1v1h-1zM1 14h1v1h-1zM3 14h1v1h-1zM5 14h1v1h-1zM7 14h1v12h-8v-1h1v-1h-1v-3h1v-1h-1v-1h1v-1h-1v-1h1v-1h1v1h1v-1h1v1h1v-1h1v1h1v-1h-1v-1h1zM0 15h1v1h-1zM2 15h1v1h-1zM4 15h1v1h-1zM2 18v1h1v-1zM4 18v1h1v-1zM6 18v1h1v-1zM2 20v1h1v-1zM4 20v1h1v-1zM6 20v1h1v-1zM2 22v1h1v-1zM6 22v1h1v-1z'/%3E%3C/svg%3E"); z-index: 1; margin-top: calc(var(--space) + var(--edge)); padding-block: clamp(56px, 8vw, 128px); background: var(--surface-base); color: var(--text-body); }
+.flip::before, .flip::after { --cut: var(--dots) 0 100% / calc(var(--dot) * 8) calc(var(--edge) + var(--dot) * 2) repeat-x; content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - var(--dot)); height: calc(var(--edge) + var(--dot) * 1.5); background: var(--surface-base); -webkit-mask: var(--cut); mask: var(--cut); pointer-events: none; }
+.flip::after { bottom: auto; top: calc(100% - var(--dot)); transform: scaleY(-1); }
 .strip { --H: clamp(280px, 42vw, 600px); display: flex; align-items: center; gap: 8px; margin-inline: calc(var(--gutter) * -1); padding: 0 var(--gutter) 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: thin; scrollbar-color: var(--border-divider) transparent; }
 .strip:focus-visible { outline-offset: -3px; }
 .strip > li { flex: none; width: calc(var(--H) * var(--h) * var(--r)); scroll-snap-align: start; }
@@ -144,7 +145,7 @@ section { position: relative; padding: var(--space) var(--gutter) 0; }
 .more { margin-top: 18px; }
 
 /* Career: time runs to the right. One unit is one year, both for the indent and for the bar. */
-.flip + section { margin-top: 144px; }
+.flip + section { margin-top: var(--edge); }
 .head { display: grid; grid-template-columns: 5fr 7fr; gap: 20px 40px; align-items: end; margin-bottom: clamp(36px, 5vw, 72px); }
 .head p { max-width: 34rem; }
 .years { position: absolute; inset: 0; overflow: hidden; }
@@ -177,6 +178,8 @@ footer a:hover { text-decoration: underline; }
 
 /* Up to 976 px: one column, as on a phone */
 @media (max-width: 976px) {
+  :root { --edge: 96px; }
+  .flip { --dot: 4px; }
   .bar { grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 12px; }
   .bar .mark { order: -1; margin-left: -3px; }
   .bar .switches { order: 0; }
@@ -224,9 +227,7 @@ footer a:hover { text-decoration: underline; }
   .brands li { font-size: 1.0625rem; line-height: 1.6; }
 }
 @media (max-width: 719px) {
-  .flip { margin-top: calc(var(--space) + 96px); }
-  .flip::before, .flip::after { height: 96px; --tile: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAYCAYAAADH2bwQAAAAOUlEQVR42mNgYGD4z0At8J8An7BOXPSgMYEsSeIV0daE/wRNYCQ2xAbSBCYkNiOaHCOMIGgCIz4FACbsNtV4OP4vAAAAAElFTkSuQmCC) 0 0 / 32px 96px repeat-x; }
-  .flip + section { margin-top: 96px; }
+  .flip { --dot: 2px; --dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='50' viewBox='0 0 8 50' shape-rendering='crispEdges'%3E%3Cpath d='M0 1h1v1h-1zM0 5h1v1h-1zM4 5h1v1h-1zM2 7h1v1h-1zM6 7h1v1h-1zM0 9h1v1h-1zM2 9h1v1h-1zM4 9h1v1h-1zM6 9h1v1h-1zM0 11h1v1h-1zM2 11h1v1h-1zM6 11h1v1h-1zM0 13h1v1h-1zM2 13h1v1h-1zM4 13h1v1h-1zM6 13h1v1h-1zM5 14h1v1h-1zM0 15h1v1h-1zM2 15h1v1h-1zM4 15h1v1h-1zM6 15h1v1h-1zM0 17h1v1h-1zM2 17h1v1h-1zM4 17h1v1h-1zM6 17h1v1h-1zM1 18h1v1h-1zM5 18h1v1h-1zM0 19h1v1h-1zM2 19h1v1h-1zM4 19h1v1h-1zM6 19h1v1h-1zM3 20h1v1h-1zM7 20h1v1h-1zM0 21h1v1h-1zM2 21h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM1 22h1v1h-1zM3 22h1v1h-1zM5 22h1v1h-1zM7 22h1v1h-1zM0 23h1v1h-1zM2 23h1v1h-1zM4 23h1v1h-1zM6 23h1v1h-1zM3 24h1v1h-1zM5 24h1v1h-1zM7 24h1v1h-1zM0 25h3v1h-1v1h-1v-1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM3 26h1v1h-1zM5 26h1v1h-1zM7 26h1v1h-1zM0 27h1v1h-1zM2 27h1v1h-1zM4 27h1v1h-1zM6 27h1v1h-1zM1 28h1v1h1v1h-1v1h-1v-1h-1v-1h1zM3 28h1v1h-1zM5 28h1v1h1v1h-1v1h-1v-1h-1v-1h1zM7 28h1v1h-1zM3 30h1v1h1v1h-1v1h1v-1h1v1h1v-1h-1v-1h1v-1h1v20h-8v-1h1v-1h-1v-3h1v-1h-1v-3h1v-1h-1v-1h1v-1h-1v-1h1v-1h-1v-1h1v-1h-1v-1h1v-1h1v1h1v-1h-1v-1h1zM0 31h1v1h-1zM2 34v1h1v-1zM4 34v1h1v1h-1v1h1v-1h1v1h1v-1h-1v-1h1v-1h-1v1h-1v-1zM2 36v1h1v-1zM2 38v1h1v-1zM6 38v1h1v-1zM2 40v1h1v-1zM4 40v1h1v-1zM6 40v1h1v-1zM2 42v1h1v-1zM6 42v1h1v-1zM4 44v1h1v-1z'/%3E%3C/svg%3E"); }
   .columns { grid-template-columns: 1fr 1fr; }
   .columns > :first-child { grid-column: 1 / -1; }
 }
